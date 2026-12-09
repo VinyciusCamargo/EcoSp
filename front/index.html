@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>EcoSP Experience</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <div id="splash" role="status" aria-label="Carregando EcoSP Experience">
+    <div class="splash-logo" aria-hidden="true">♻️</div>
+    <h1 class="splash-title">EcoSP Experience</h1>
+    <p class="splash-sub">Iniciando o sistema...</p>
+    <div class="splash-bar" id="splash-bar" role="progressbar" aria-label="Progresso de carregamento" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div class="splash-fill" id="splash-fill"></div>
+    </div>
+    <span class="splash-percent" id="splash-percent">0%</span>
+  </div>
+
+  <div class="app">
+
+    <nav class="sidebar" aria-label="Menu principal">
+      <div class="logo">
+        <span class="logo-icon" aria-hidden="true">♻️</span>
+        <span class="logo-name"><span class="logo-text">EcoSP</span><span class="logo-sub">EcoPoints</span></span>
+      </div>
+      <ul class="menu">
+        <li><button class="menu-btn active" data-screen="inicio" aria-controls="inicio" aria-current="page"><span class="menu-icon" aria-hidden="true"><img class="ico" src="icons/home.png" alt="" aria-hidden="true"></span><span class="menu-label">Início</span></button></li>
+        <li><button class="menu-btn" data-screen="ecopontos" aria-controls="ecopontos"><span class="menu-icon" aria-hidden="true"><img class="ico" src="icons/pin.png" alt="" aria-hidden="true"></span><span class="menu-label">Ecopontos</span></button></li>
+        <li><button class="menu-btn" data-screen="agendar" aria-controls="agendar"><span class="menu-icon" aria-hidden="true"><img class="ico" src="icons/calendar.png" alt="" aria-hidden="true"></span><span class="menu-label">Agendar</span></button></li>
+        <li><button class="menu-btn" data-screen="extrato" aria-controls="extrato"><span class="menu-icon" aria-hidden="true"><img class="ico" src="icons/chart.png" alt="" aria-hidden="true"></span><span class="menu-label">Extrato</span></button></li>
+        <li><button class="menu-btn" data-screen="recompensas" aria-controls="recompensas"><span class="menu-icon" aria-hidden="true"><img class="ico" src="icons/gift.png" alt="" aria-hidden="true"></span><span class="menu-label">Recompensas</span></button></li>
+      </ul>
+    </nav>
+
+    <div class="content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <span class="brand-mobile" aria-hidden="true">♻️ EcoSP</span>
+          <h2 id="page-title">Início</h2>
+        </div>
+        <div class="topbar-right">
+          <span class="chip" role="group" aria-label="Saldo atual"><img class="ico ico-inline" src="icons/star.png" alt="" aria-hidden="true"> <strong id="chip-balance">—</strong> pts</span>
+          <button class="theme-btn" id="theme-btn" aria-label="Alternar tema escuro" aria-pressed="false"><img class="ico" id="theme-icon" src="icons/moon.png" alt="" aria-hidden="true"></button>
+        </div>
+      </header>
+
+      <p class="notice" id="storage-warning" role="status" hidden>Seu navegador bloqueou o armazenamento local. O tema, os resgates e os cadastros não serão salvos nesta sessão.</p>
+      <p class="notice" id="api-warning" role="status" hidden>Não foi possível conectar à API da EcoSP. Exibindo dados de demonstração. <button class="link-btn" id="api-retry" type="button">Tentar novamente</button></p>
+
+      <main id="conteudo" tabindex="-1">
+
+        <section class="screen" id="inicio" aria-labelledby="t-inicio">
+          <article class="banner">
+            <h3 id="t-inicio">Recicle, junte pontos e troque por benefícios</h3>
+            <p>Leve seus recicláveis até um ecoponto de São Paulo e ganhe EcoPoints para usar em vouchers da cidade.</p>
+            <div class="banner-actions">
+              <button class="btn btn-light" data-goto="agendar">Agendar descarte</button>
+              <button class="btn btn-outline-light" data-goto="ecopontos">Ver ecopontos</button>
+            </div>
+          </article>
+
+          <section class="block" aria-labelledby="t-resumo">
+            <h3 id="t-resumo" class="block-title">Seu resumo</h3>
+            <p class="small hint-line" id="home-hint"></p>
+            <div class="grid grid-3" id="home-summary"></div>
+          </section>
+
+          <section class="block" aria-labelledby="t-destaque">
+            <h3 id="t-destaque" class="block-title">Ecopontos em destaque</h3>
+            <div class="grid grid-3" id="home-featured"></div>
+          </section>
+        </section>
+
+        <section class="screen" id="ecopontos" aria-labelledby="t-eco" hidden>
+          <h3 id="t-eco" class="block-title">Encontre um ecoponto</h3>
+          <div class="filters" id="filters" role="group" aria-label="Filtrar por material"></div>
+          <p class="small eco-count" id="eco-count" aria-live="polite"></p>
+          <div class="grid grid-3" id="eco-list"></div>
+          <p class="empty" id="eco-empty" hidden>Nenhum ecoponto aceita esse material.</p>
+        </section>
+
+        <section class="screen" id="agendar" aria-labelledby="t-ag" hidden>
+          <h3 id="t-ag" class="block-title">Agendar descarte</h3>
+          <div class="grid grid-2 forms">
+            <article class="panel">
+              <h4 class="panel-title">1. Dados do agendamento</h4>
+              <form id="schedule-form" novalidate>
+                <div class="field">
+                  <label for="f-name">Nome completo</label>
+                  <input id="f-name" type="text" autocomplete="name" maxlength="120" aria-describedby="e-name">
+                  <p class="field-error" id="e-name" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="f-email">E-mail</label>
+                  <input id="f-email" type="email" autocomplete="email" inputmode="email" maxlength="150" aria-describedby="e-email">
+                  <p class="field-error" id="e-email" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="f-ecopoint">Ecoponto</label>
+                  <select id="f-ecopoint" aria-describedby="e-ecopoint"></select>
+                  <p class="field-error" id="e-ecopoint" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="f-category">Tipo de resíduo</label>
+                  <select id="f-category" aria-describedby="e-category"></select>
+                  <p class="field-error" id="e-category" hidden></p>
+                </div>
+                <div class="row-2">
+                  <div class="field">
+                    <label for="f-weight">Peso estimado (kg)</label>
+                    <input id="f-weight" type="number" step="0.01" min="0.01" inputmode="decimal" aria-describedby="e-weight">
+                    <p class="field-error" id="e-weight" hidden></p>
+                  </div>
+                  <div class="field">
+                    <label for="f-date">Data da entrega</label>
+                    <input id="f-date" type="date" aria-describedby="e-date">
+                    <p class="field-error" id="e-date" hidden></p>
+                  </div>
+                </div>
+                <p class="hint" id="points-preview" aria-live="polite"></p>
+                <button class="btn btn-primary btn-full" type="submit" id="schedule-submit">Agendar descarte</button>
+              </form>
+              <div class="msg" id="schedule-msg" role="status" aria-live="polite" tabindex="-1" hidden></div>
+            </article>
+
+            <article class="panel">
+              <h4 class="panel-title">2. Enviar foto do resíduo</h4>
+              <p class="small">Use o protocolo gerado no agendamento para anexar uma foto.</p>
+              <form id="photo-form" novalidate>
+                <div class="field">
+                  <label for="p-protocol">Protocolo</label>
+                  <input id="p-protocol" type="text" placeholder="ECO-2026-XXXXX" maxlength="20" autocapitalize="characters" aria-describedby="e-protocol">
+                  <p class="field-error" id="e-protocol" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="p-photo">Foto</label>
+                  <input id="p-photo" type="file" accept="image/png,image/jpeg,image/gif,image/webp" aria-describedby="e-photo">
+                  <p class="field-error" id="e-photo" hidden></p>
+                </div>
+                <button class="btn btn-primary btn-full" type="submit" id="photo-submit">Enviar foto</button>
+              </form>
+              <div class="msg" id="photo-msg" role="status" aria-live="polite" tabindex="-1" hidden></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="screen" id="extrato" aria-labelledby="t-ext" hidden>
+          <h3 id="t-ext" class="block-title">Seu extrato</h3>
+
+          <form class="panel citizen-form" id="citizen-form" novalidate>
+            <label for="citizen-email">Seu e-mail de cadastro</label>
+            <div class="inline">
+              <input type="email" id="citizen-email" autocomplete="email" inputmode="email" maxlength="150" placeholder="nome@email.com" aria-describedby="e-citizen citizen-info">
+              <button class="btn btn-primary" type="submit" id="citizen-submit">Ver extrato</button>
+            </div>
+            <p class="field-error" id="e-citizen" hidden></p>
+            <p class="small" id="citizen-info" aria-live="polite"></p>
+          </form>
+
+          <div class="grid grid-2 block">
+            <article class="panel balance-panel">
+              <p class="small">Saldo disponível</p>
+              <p class="balance-number"><span id="ext-balance">0</span> <small>EcoPoints</small></p>
+              <p class="level" id="ext-level"></p>
+            </article>
+            <article class="panel">
+              <p class="small">Meta de reciclagem</p>
+              <p class="goal-text" id="ext-goal-text"></p>
+              <div class="bar" id="ext-goal-bar" role="progressbar" aria-label="Progresso da meta de reciclagem" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="bar-fill" id="ext-goal-fill"></div>
+              </div>
+            </article>
+          </div>
+
+          <section class="block" aria-labelledby="t-impacto">
+            <h3 id="t-impacto" class="block-title">Impacto no meio ambiente</h3>
+            <div class="grid grid-4" id="ext-impact"></div>
+          </section>
+
+          <section class="block" aria-labelledby="t-hist">
+            <h3 id="t-hist" class="block-title">Histórico</h3>
+            <div class="table-wrap">
+              <table>
+                <caption class="sr-only">Histórico de descartes e resgates</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Data</th>
+                    <th scope="col">Ecoponto</th>
+                    <th scope="col">Material</th>
+                    <th scope="col">Peso (kg)</th>
+                    <th scope="col">Pontos</th>
+                    <th scope="col">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="ext-table"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <section class="screen" id="recompensas" aria-labelledby="t-rec" hidden>
+          <div class="rec-head">
+            <h3 id="t-rec" class="block-title">Troque seus pontos</h3>
+            <p class="rec-balance">Seu saldo: <strong id="rec-balance">—</strong> pts</p>
+          </div>
+          <div id="reward-msg" class="msg" role="status" aria-live="polite" hidden></div>
+          <div class="grid grid-3" id="rec-list"></div>
+        </section>
+
+      </main>
+
+      <footer class="site-footer">
+        <p>&copy; <span id="footer-year">2026</span> EcoSP. Todos os direitos reservados.</p>
+      </footer>
+    </div>
+  </div>
+
+  <div class="overlay" id="modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-desc">
+      <button class="modal-close" id="modal-close" aria-label="Fechar"><img class="ico" src="icons/close.png" alt="" aria-hidden="true"></button>
+      <div class="modal-icon" aria-hidden="true"><img class="ico" src="icons/mail.png" alt=""></div>
+      <h3 id="modal-title">Receba novidades</h3>
+      <p id="modal-desc">Cadastre seu e-mail e fique por dentro dos novos ecopontos e dos mutirões ecológicos da cidade.</p>
+      <div id="modal-body">
+        <label for="news-email">Seu e-mail</label>
+        <input type="email" id="news-email" name="email" placeholder="nome@email.com" autocomplete="email" inputmode="email" maxlength="254" aria-required="true" aria-describedby="news-error">
+        <p class="field-error" id="news-error" role="alert" hidden></p>
+        <button class="btn btn-primary btn-full" id="news-send">Quero receber</button>
+      </div>
+      <p class="field-ok" id="news-ok" role="status" tabindex="-1" hidden>E-mail cadastrado com sucesso!</p>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="fallback.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
